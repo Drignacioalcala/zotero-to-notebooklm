@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zotero to NotebookLM</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="../icons/icon48.png" alt="Logo" class="logo" />
+      <div>
+        <h1 class="title">Zotero → NotebookLM</h1>
+        <p class="subtitle">Send research to your AI notebooks</p>
+      </div>
+    </header>
+
+    <!-- Status banner -->
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <!-- Notebook selector -->
+    <section class="section">
+      <label class="label" for="notebook-select">Destination notebook</label>
+      <div class="notebook-row">
+        <select id="notebook-select" class="select">
+          <option value="">Loading notebooks…</option>
+        </select>
+        <button id="refresh-btn" class="icon-btn" title="Refresh notebooks">↻</button>
+      </div>
+      <button id="create-nb-btn" class="link-btn">+ Create new notebook</button>
+    </section>
+
+    <!-- Current page action -->
+    <section class="section" id="page-action-section">
+      <p class="section-label">Current Zotero page</p>
+      <div id="page-info" class="page-info">Detecting…</div>
+      <button id="send-item-btn" class="btn btn-primary" disabled>Send to NotebookLM</button>
+    </section>
+
+    <!-- Progress (shown during batch) -->
+    <section class="section hidden" id="progress-section">
+      <p class="section-label">Batch progress</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="progress-text" id="progress-text">0 / 0</p>
+      <div class="progress-log" id="progress-log"></div>
+    </section>
+
+    <footer class="footer">
+      <a href="#" id="options-link">Options</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

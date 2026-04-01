@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zotero to NotebookLM — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Zotero to NotebookLM — Settings</h1>
+    </header>
+
+    <div id="save-banner" class="banner hidden"></div>
+
+    <form id="options-form">
+
+      <section class="card">
+        <h2>Zotero API</h2>
+        <p class="hint">
+          Required to read item metadata and download attachments.
+          Get your key at <a href="https://www.zotero.org/settings/keys" target="_blank">zotero.org/settings/keys</a>.
+        </p>
+        <label>
+          API Key
+          <input type="password" id="zoteroApiKey" placeholder="Your Zotero API key" autocomplete="off" />
+        </label>
+        <label>
+          User ID
+          <input type="text" id="zoteroUserId" placeholder="Your numeric Zotero user ID" />
+          <span class="hint">Found in your Zotero profile URL or API settings page.</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Open Access Resolution (Unpaywall)</h2>
+        <p class="hint">
+          Used to find free versions of articles. Requires a valid email address (not tracked by Unpaywall beyond rate limiting).
+        </p>
+        <label>
+          Your email
+          <input type="email" id="unpaywallEmail" placeholder="your@email.com" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>File naming</h2>
+        <label>
+          Filename format
+          <input type="text" id="namingFormat" value="YYYY_Author_Title_DOI" />
+          <span class="hint">Tokens: YYYY, Author, Title, DOI. Example: 2023_Smith_EffectOfSleep_10.1001-jama.pdf</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="preferPdf" />
+          Prefer PDF over URL when both are available
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Batch import</h2>
+        <label>
+          Max items per batch
+          <input type="number" id="batchLimit" min="1" max="50" value="50" />
+          <span class="hint">NotebookLM allows up to 50 sources per notebook.</span>
+        </label>
+        <label>
+          Delay between NotebookLM actions (ms)
+          <input type="number" id="notebooklmActionDelay" min="500" max="10000" value="2000" step="500" />
+          <span class="hint">Increase if NotebookLM automation feels unreliable.</span>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Save settings</button>
+        <button type="button" id="reset-btn" class="btn-secondary">Reset to defaults</button>
+      </div>
+    </form>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
